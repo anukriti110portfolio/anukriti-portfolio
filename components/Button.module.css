@@ -47,8 +47,8 @@
   }
 }
 
-/* Sketchbook theme: lowercase, slightly uneven corners */
-:global([data-theme="sketchbook"]) .base {
+/* lowercase, slightly uneven corners */
+:global(:root) .base {
   font-family: var(--font-body);
   font-size: 0.95rem;
   text-transform: lowercase;
