@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, IBM_Plex_Mono, Noto_Serif_Devanagari } from "next/font/google";
+import { Caveat, Fraunces, Inter, IBM_Plex_Mono, Noto_Serif_Devanagari } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/lib/themes";
@@ -24,6 +24,12 @@ const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-caveat",
 });
 
 const notoDevanagari = Noto_Serif_Devanagari({
@@ -55,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme={DEFAULT_THEME}
       suppressHydrationWarning
-      className={`${fraunces.variable} ${inter.variable} ${plexMono.variable} ${notoDevanagari.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${plexMono.variable} ${notoDevanagari.variable} ${caveat.variable}`}
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

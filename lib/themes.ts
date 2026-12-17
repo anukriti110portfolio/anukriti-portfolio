@@ -1,4 +1,5 @@
 export const THEMES = [
+  { id: "sketchbook", name: "Sketchbook" },
   { id: "editorial", name: "Editorial" },
   { id: "retro", name: "Retro Print" },
   { id: "minimal", name: "Minimal" },
@@ -7,7 +8,7 @@ export const THEMES = [
 
 export type ThemeId = (typeof THEMES)[number]["id"];
 
-export const DEFAULT_THEME: ThemeId = "editorial";
+export const DEFAULT_THEME: ThemeId = "sketchbook";
 
 export const THEME_STORAGE_KEY = "portfolio-theme";
 

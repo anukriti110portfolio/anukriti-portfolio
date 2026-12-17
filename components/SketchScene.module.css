@@ -1,0 +1,175 @@
+/* Colours of the drawing. Ink and paper follow the active theme; the rest are the
+   sketch's own accents. */
+.scene {
+  --sk-paper: var(--background);
+  --sk-ink: var(--ink, var(--foreground));
+  --metal: #1f1a17;
+  --metal-hi: #5a4e46;
+  --green-1: #a9b98a;
+  --green-2: #8fa876;
+  --green-3: #c5d3a8;
+  --green-ink: #5e7a4c;
+  --hair: #1e1712;
+  --sky-top: #8fa9c4;
+  --sky-low: #c9d6e2;
+  --shoe: #e9ddc6;
+  --shoe-weave: #bfa57e;
+  --book-1: #a8382b;
+  --book-2: #c9962e;
+  --book-3: #9a5b2e;
+  --kal-base: #f3e9d6;
+  --kal-madder: #a8382b;
+  --kal-indigo: #2e3f6e;
+  --kal-mustard: #c9962e;
+  --kal-black: #1e1712;
+  --glow-core: #f4a63a;
+  --clay: #b5603a;
+  --clay-rim: #8a4128;
+  --earth-1: #d9c2a7;
+  --pash: #c49a55;
+  --pash-deep: #8c6630;
+
+  width: 100%;
+  height: auto;
+  max-height: 86vh;
+  display: block;
+  overflow: visible;
+}
+
+.scene :global(.ink) {
+  fill: none;
+  stroke: var(--sk-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene :global(.thin) { stroke-width: 1.2; }
+.scene :global(.bold) { stroke-width: 2; }
+.scene :global(.soft) { opacity: 0.55; }
+.scene :global(.paper) { fill: var(--sk-paper); }
+.scene :global(.dot) { fill: var(--sk-ink); stroke: none; }
+.scene :global(.hairfill),
+.scene :global(.hairfill *) { fill: var(--hair); stroke: none; }
+.scene :global(.brow) { stroke-width: 2.2; }
+.scene :global(.wisp) { fill: none; stroke: var(--hair); stroke-width: 2.2; stroke-linecap: round; }
+.scene :global(.finger) { fill: none; stroke: var(--sk-ink); stroke-width: 4.2; stroke-linecap: round; }
+.scene :global(.finger-in) { fill: none; stroke: var(--sk-paper); stroke-width: 2; stroke-linecap: round; }
+.scene :global(.birdline path) {
+  fill: none;
+  stroke: var(--sk-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+}
+.scene :global(.grassline),
+.scene :global(.grassline path) { fill: none; stroke: var(--green-ink); stroke-width: 1.2; stroke-linecap: round; }
+
+.scene :global(#backpack .ink) { vector-effect: non-scaling-stroke; }
+.scene :global(.loafer .ink) { vector-effect: non-scaling-stroke; stroke-width: 1.1; }
+.scene :global(.loafer .ink.bold) { stroke-width: 1.8; }
+.scene :global(#glintL),
+.scene :global(#glintR) { fill: var(--sk-paper); }
+
+/* birds drift and flap */
+.scene :global(.birds) { animation: flock 28s ease-in-out infinite alternate; }
+.scene :global(.bird) {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  animation: flap 1.3s ease-in-out infinite;
+}
+.scene :global(.birds g:nth-child(2) .bird) { animation-delay: -0.4s; animation-duration: 1.5s; }
+.scene :global(.birds g:nth-child(3) .bird) { animation-delay: -0.8s; }
+.scene :global(.birds g:nth-child(4) .bird) { animation-delay: -0.2s; animation-duration: 1.7s; }
+.scene :global(.birds g:nth-child(5) .bird) { animation-delay: -1s; animation-duration: 1.2s; }
+@keyframes flock { from { transform: translate(0, 0); } to { transform: translate(-80px, -12px); } }
+@keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.4); } }
+
+/* ghost strokes and colour arrive after the line drawing */
+.scene :global(.ghost) { opacity: 0; transition: opacity 1s ease 1.2s; }
+.drawn :global(.ghost) { opacity: 0.28; }
+.scene :global(.tint) { opacity: 0; transition: opacity 1.4s ease; }
+.drawn :global(.tint) { opacity: 1; }
+
+/* lantern */
+.scene :global(#halo) { transform-box: fill-box; transform-origin: center; }
+.scene :global(#lantern .ink) { vector-effect: non-scaling-stroke; stroke-width: 1.3; }
+.scene :global(#lantern .ink.thin) { stroke-width: 0.9; }
+.scene :global(#lantern .ink.bold) { stroke-width: 1.6; }
+.scene :global(.metal) { fill: var(--metal); }
+.scene :global(#lantern .tube) { stroke: var(--metal); stroke-width: 3; }
+.scene :global(#lantern .vent) {
+  fill: none;
+  stroke: var(--metal-hi);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* steam rises from the mug */
+.scene :global(.steam path) {
+  stroke-width: 1.1;
+  stroke-dasharray: 26 100;
+  stroke-dashoffset: 26;
+  opacity: 0;
+  animation: steam 4.4s ease-in-out infinite;
+}
+.scene :global(.steam path:nth-child(2)) { animation-delay: 1.4s; }
+.scene :global(.steam path:nth-child(3)) { animation-delay: 2.8s; }
+@keyframes steam {
+  0% { stroke-dashoffset: 26; opacity: 0; }
+  25% { opacity: 0.75; }
+  100% { stroke-dashoffset: -92; opacity: 0; }
+}
+
+/* breeze blows right → left */
+.scene :global(.breeze path) {
+  stroke-width: 1.1;
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: breeze 9s ease-in-out infinite;
+}
+.scene :global(.breeze path:nth-child(2)) { animation-delay: 2.2s; animation-duration: 10s; }
+.scene :global(.breeze path:nth-child(3)) { animation-delay: 4.6s; animation-duration: 8.5s; }
+.scene :global(.breeze path:nth-child(4)) { animation-delay: 6.4s; animation-duration: 9.5s; }
+@keyframes breeze {
+  0% { stroke-dashoffset: 100; opacity: 0; transform: translateX(0); }
+  15% { opacity: 0.55; }
+  50% { stroke-dashoffset: 0; }
+  85% { opacity: 0.45; }
+  100% { stroke-dashoffset: -100; opacity: 0; transform: translateX(-40px); }
+}
+
+/* grass sways, loose sheets flutter */
+.scene :global(.tuft) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 5s ease-in-out infinite;
+}
+.scene :global(.tuft:nth-of-type(2n)) { animation-duration: 6.2s; animation-delay: -1.5s; }
+.scene :global(.tuft:nth-of-type(3n)) { animation-duration: 4.4s; animation-delay: -3s; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+
+.scene :global(.flutter) {
+  transform-box: fill-box;
+  transform-origin: 85% 100%;
+  animation: flutter 3.8s ease-in-out infinite;
+}
+.scene :global(.flutter.b) { transform-origin: 0% 50%; animation-duration: 4.6s; animation-delay: -1.2s; }
+.scene :global(.flutter.c) { transform-origin: 50% 0%; animation-duration: 3.2s; animation-delay: -2s; }
+@keyframes flutter {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-3deg); }
+  70% { transform: rotate(1.5deg); }
+}
+
+@media (max-width: 48rem) {
+  .scene { max-height: 58vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene :global(*) { animation: none !important; transition: none !important; }
+  .scene :global(.steam path) { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.35; }
+  .scene :global(.breeze path) { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0.3; }
+}
