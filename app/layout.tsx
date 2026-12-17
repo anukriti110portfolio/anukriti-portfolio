@@ -6,7 +6,8 @@ import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/lib/themes";
 import { siteConfig, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
+// The theme switcher is gone: forget any theme a visitor picked earlier so everyone sees the default.
+const themeScript = `(function(){try{localStorage.removeItem("${THEME_STORAGE_KEY}");}catch(e){}})();`;
 
 const fraunces = Fraunces({
   subsets: ["latin"],
