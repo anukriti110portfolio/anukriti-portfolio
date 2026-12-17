@@ -36,6 +36,19 @@
   overflow: visible;
 }
 
+/* at night the sky deepens and the grass dims; the lantern does the rest */
+:global([data-mode="dark"]) .scene {
+  --sky-top: #3a4d6b;
+  --sky-low: #55657e;
+  --green-1: #6f7f58;
+  --green-2: #5e7049;
+  --green-3: #7d8c64;
+  --green-ink: #9db487;
+  --hair: #0e0b09;
+  --metal: #0f0d0b;
+  --metal-hi: #8a7d72;
+}
+
 .scene :global(.ink) {
   fill: none;
   stroke: var(--sk-ink);
