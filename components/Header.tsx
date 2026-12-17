@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site";
 import Button from "@/components/Button";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
 import styles from "./Header.module.css";
 
 const NAV_ITEMS = [
@@ -76,9 +75,6 @@ export default function Header() {
                 </Link>
               </li>
             ))}
-            <li className={styles.themeItem}>
-              <ThemeSwitcher />
-            </li>
             {siteConfig.resumePath && (
   <li className={styles.cvItem}>
                 <Button
