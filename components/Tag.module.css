@@ -10,8 +10,8 @@
   padding: 0.3em 0.7em;
 }
 
-/* Sketchbook theme: hand-drawn tab with a second, looser pencil pass */
-:global([data-theme="sketchbook"]) .span {
+/* hand-drawn tab with a second, looser pencil pass */
+:global(:root) .span {
   position: relative;
   font-family: var(--font-body);
   font-size: 0.85rem;
@@ -24,7 +24,7 @@
   transform: rotate(-0.6deg);
 }
 
-:global([data-theme="sketchbook"]) .span::before {
+:global(:root) .span::before {
   content: "";
   position: absolute;
   inset: -3px -2px -2px -3px;
@@ -35,6 +35,6 @@
   pointer-events: none;
 }
 
-:global([data-theme="sketchbook"]) li:nth-child(even) > .span {
+:global(:root) li:nth-child(even) > .span {
   transform: rotate(0.7deg);
 }

@@ -47,9 +47,8 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* Default: a hand-sketched notebook — white paper, warm brown pen, madder red. */
-:root,
-[data-theme="sketchbook"] {
+/* Colours: a hand-sketched notebook — white paper, warm brown pen, madder red. */
+:root {
   color-scheme: light;
   --background: #ffffff;
   --surface: #f6efe3;
@@ -60,56 +59,4 @@
   --line: #e6dccd;
   --ink: #3b2a1f;
   --shadow-print: 0.3rem 0.3rem 0 0 rgba(59, 42, 31, 0.12);
-}
-
-[data-theme="editorial"] {
-  --ink: var(--foreground);
-  color-scheme: light;
-  --background: #faf7f1;
-  --surface: #f1ece1;
-  --foreground: #211c16;
-  --muted: #6e655a;
-  --accent: #bc3f1e;
-  --accent-contrast: #faf7f1;
-  --line: #d8d1c2;
-  --shadow-print: 0.35rem 0.35rem 0 0 rgba(33, 28, 22, 0.12);
-}
-
-[data-theme="retro"] {
-  --ink: var(--foreground);
-  color-scheme: light;
-  --background: #f5ecdc;
-  --surface: #ede1cb;
-  --foreground: #29201a;
-  --muted: #6d6051;
-  --accent: #a8480c;
-  --accent-contrast: #fdf8ee;
-  --line: #d6c6ab;
-  --shadow-print: 0.35rem 0.35rem 0 0 #dcc9a6;
-}
-
-[data-theme="minimal"] {
-  --ink: var(--foreground);
-  color-scheme: light;
-  --background: #ffffff;
-  --surface: #f6f6f4;
-  --foreground: #111111;
-  --muted: #6f6f6f;
-  --accent: #111111;
-  --accent-contrast: #ffffff;
-  --line: #e3e3e0;
-  --shadow-print: none;
-}
-
-[data-theme="indian-print"] {
-  --ink: var(--foreground);
-  color-scheme: dark;
-  --background: #14213a;
-  --surface: #1b2b49;
-  --foreground: #f4efe4;
-  --muted: #9ba3b7;
-  --accent: #ff6b3d;
-  --accent-contrast: #14213a;
-  --line: #2e3d5c;
-  --shadow-print: 0.35rem 0.35rem 0 0 rgba(4, 10, 22, 0.45);
 }

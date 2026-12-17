@@ -214,30 +214,30 @@ button {
   }
 }
 
-/* Sketchbook theme: page titles are handwritten, labels are lowercase and quiet */
-[data-theme="sketchbook"] h1 {
+/* Page titles are handwritten, labels are lowercase and quiet */
+:root h1 {
   font-family: var(--font-hand);
   font-weight: 500;
   letter-spacing: 0;
   font-size: clamp(2.4rem, 1.7rem + 2.6vw, 3.6rem);
 }
 
-[data-theme="sketchbook"] h2,
-[data-theme="sketchbook"] h3,
-[data-theme="sketchbook"] h4 {
+:root h2,
+:root h3,
+:root h4 {
   font-family: var(--font-body);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 
-[data-theme="sketchbook"] .text-link {
+:root .text-link {
   font-family: var(--font-body);
   font-size: 0.98rem;
   text-transform: lowercase;
   letter-spacing: 0.02em;
 }
 
-[data-theme="sketchbook"] blockquote {
+:root blockquote {
   font-family: var(--font-hand);
   font-size: var(--text-xl);
   border-left-width: 2px;

@@ -6,7 +6,7 @@ frontend-learning project. Design across digital and physical products.
 ## Stack
 
 - Next.js (App Router) + React + TypeScript
-- Hand-rolled design-token system with four switchable themes
+- Hand-rolled design-token system (one "sketchbook" look: white paper, brown ink, handwritten titles)
 - MDX content architecture — case studies, playground experiments, field
   notes, and studio items all live in `content/`
 
@@ -48,10 +48,9 @@ blocks — see `content/playground/anda-cracker.mdx` for a full example:
 Images live in `public/images/playground/<slug>/`. Add `date: "YYYY-MM-DD"` to
 control the order on the Playground page (newest first).
 
-## Themes
+## Theme
 
-Design tokens live in `styles/tokens.css`; the theme registry is
-`lib/themes.ts`. A new theme = one CSS block + one registry entry.
+Design tokens (colours, type, spacing) live in `styles/tokens.css`.
 
 ## Personal links
 
