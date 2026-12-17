@@ -1,42 +1,46 @@
-import Image from "next/image";
-import TypingGreeting from "@/components/TypingGreeting";
+import SketchScene from "@/components/SketchScene";
 import styles from "./Hero.module.css";
 
-const GREETING_LINES = [
-  { text: "Hi, I am Anukriti" },
-  { text: "नमस्ते!", lang: "hi", className: "devanagari" },
+const PRACTICE_AREAS = [
+  "product design",
+  "interaction design",
+  "frugal space design",
+  "psychology",
+  "AI assistant user experience",
 ];
 
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.text}>
-        <h1
-          id="hero-title"
-          className={styles.title}
-          aria-label="Hi, I am Anukriti. नमस्ते!"
-        >
-          <TypingGreeting lines={GREETING_LINES} />
+      <div className={styles.intro}>
+        <h1 id="hero-title" className={styles.title}>
+          Hi, I am Anukriti
         </h1>
-        <p className={styles.tagline}>
-          I observe, listen, question, understand, and create.
+
+        <p className={styles.desc}>
+          A multidisciplinary designer working across digital and physical
+          products — researching, sketching, prototyping, and building ideas
+          that have to survive contact with people.
         </p>
-        <p className={styles.lede}>
-          I design across digital and physical products — researching,
-          sketching, prototyping, and building ideas that have to survive
-          contact with people.
-        </p>
+
+        <ul className={styles.tags} aria-label="What I work on">
+          {PRACTICE_AREAS.map((area) => (
+            <li key={area}>{area}</li>
+          ))}
+        </ul>
+
+        <a className={styles.scrollCue} href="#selected-work">
+          <svg viewBox="0 0 22 70" aria-hidden="true">
+            <path d="M11,2 C9.5,18 12.8,36 11,62" />
+            <path d="M4.5,53 C7,56.5 9.5,60 11,64 C12.6,59.6 15,56 18,52.5" />
+          </svg>
+          <span>have a look at my work</span>
+        </a>
       </div>
-      <div className={styles.portrait}>
-        <Image
-          src="/images/profile/anukriti.jpg"
-          alt="Portrait of Anukriti Tripathi seated against a grey backdrop"
-          width={960}
-          height={1280}
-          sizes="(max-width: 48rem) 80vw, 24rem"
-          priority
-        />
-      </div>
+
+      <figure className={styles.art}>
+        <SketchScene />
+      </figure>
     </section>
   );
 }
