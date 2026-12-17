@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site";
 import Button from "@/components/Button";
+import ModeToggle from "@/components/ModeToggle";
 import styles from "./Header.module.css";
 
 const NAV_ITEMS = [
@@ -47,16 +48,6 @@ export default function Header() {
           <span className={styles.initials}>A.&thinsp;T.</span>
         </Link>
 
-        <button
-          type="button"
-          className={styles.menuButton}
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-
         <nav
           id="site-nav"
           aria-label="Main"
@@ -88,6 +79,19 @@ export default function Header() {
             )}
           </ul>
         </nav>
+
+        <div className={styles.actions}>
+          <ModeToggle />
+          <button
+            type="button"
+            className={styles.menuButton}
+            aria-expanded={open}
+            aria-controls="site-nav"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
     </header>
   );
