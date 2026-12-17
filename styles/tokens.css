@@ -2,6 +2,7 @@
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-plex-mono), "Courier New", monospace;
+  --font-hand: var(--font-caveat), "Segoe Print", "Bradley Hand", "Noteworthy", cursive;
   --font-devanagari-face: var(--font-devanagari), "Noto Serif Devanagari",
     "Noto Sans Devanagari", serif;
 
@@ -46,8 +47,23 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* Default: a hand-sketched notebook — white paper, warm brown pen, madder red. */
 :root,
+[data-theme="sketchbook"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface: #f6efe3;
+  --foreground: #2b1d16;
+  --muted: #8a7464;
+  --accent: #a8382b;
+  --accent-contrast: #ffffff;
+  --line: #e6dccd;
+  --ink: #3b2a1f;
+  --shadow-print: 0.3rem 0.3rem 0 0 rgba(59, 42, 31, 0.12);
+}
+
 [data-theme="editorial"] {
+  --ink: var(--foreground);
   color-scheme: light;
   --background: #faf7f1;
   --surface: #f1ece1;
@@ -60,6 +76,7 @@
 }
 
 [data-theme="retro"] {
+  --ink: var(--foreground);
   color-scheme: light;
   --background: #f5ecdc;
   --surface: #ede1cb;
@@ -72,6 +89,7 @@
 }
 
 [data-theme="minimal"] {
+  --ink: var(--foreground);
   color-scheme: light;
   --background: #ffffff;
   --surface: #f6f6f4;
@@ -84,6 +102,7 @@
 }
 
 [data-theme="indian-print"] {
+  --ink: var(--foreground);
   color-scheme: dark;
   --background: #14213a;
   --surface: #1b2b49;
