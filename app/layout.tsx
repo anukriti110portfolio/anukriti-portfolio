@@ -3,11 +3,7 @@ import { Caveat, Fraunces, Inter, IBM_Plex_Mono, Noto_Serif_Devanagari } from "n
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { siteConfig, siteUrl } from "@/lib/site";
-import { MODE_STORAGE_KEY } from "@/lib/mode";
 import "./globals.css";
-
-// Runs before the page paints: use the visitor's saved choice, else their system setting.
-const modeScript = `(function(){try{var m=localStorage.getItem("${MODE_STORAGE_KEY}");if(m!=="light"&&m!=="dark"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;}catch(e){}})();`;
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -60,12 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${fraunces.variable} ${inter.variable} ${plexMono.variable} ${notoDevanagari.variable} ${caveat.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
-      </head>
       <body>
         <a href="#content" className="skip-link">
           Skip to content

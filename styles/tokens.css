@@ -60,17 +60,3 @@
   --ink: #3b2a1f;
   --shadow-print: 0.3rem 0.3rem 0 0 rgba(59, 42, 31, 0.12);
 }
-
-/* Dark mode: the same notebook at night — warm dark paper, pale chalky ink. */
-[data-mode="dark"] {
-  color-scheme: dark;
-  --background: #1a1512;
-  --surface: #251e19;
-  --foreground: #efe6d8;
-  --muted: #b09f8c;
-  --accent: #e57f68;
-  --accent-contrast: #1a1512;
-  --line: #3b312a;
-  --ink: #e6d9c6;
-  --shadow-print: 0.3rem 0.3rem 0 0 rgba(0, 0, 0, 0.35);
-}
