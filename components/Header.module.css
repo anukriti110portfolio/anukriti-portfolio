@@ -182,20 +182,10 @@
 /* lowercase links with a pen-drawn underline that draws itself */
 :global(:root) .header {
   border-bottom-color: transparent;
-}
-
-:global(:root) .header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 6px;
-  pointer-events: none;
-  background: var(--ink);
-  opacity: 0.35;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M0,3 C60,1.5 120,4.5 200,3 S330,1.8 400,3.4' fill='none' stroke='black' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M0,3 C60,1.5 120,4.5 200,3 S330,1.8 400,3.4' fill='none' stroke='black' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 6' preserveAspectRatio='none'%3E%3Cpath d='M0,3 C60,1.5 120,4.5 200,3 S330,1.8 400,3.4' fill='none' stroke='%233b2a1f' stroke-opacity='.35' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom left;
+  background-size: 100% 6px;
 }
 
 :global(:root) .wordmark {
@@ -243,27 +233,5 @@
 @media (min-width: 74rem) {
   :global(:root) .nav ul {
     gap: clamp(1.1rem, 2.2vw, 2.4rem);
-  }
-}
-
-/* right-hand cluster: light/dark toggle, then the mobile menu button */
-.actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-@media (min-width: 74rem) {
-  .bar {
-    justify-content: flex-start;
-  }
-
-  .nav,
-  .nav.open {
-    margin-inline-start: auto;
-  }
-
-  .actions {
-    margin-inline-start: var(--space-sm);
   }
 }
