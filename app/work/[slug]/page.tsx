@@ -75,10 +75,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
     <main className="wrap page">
       <Link
-        href={isResearch ? "/research-exploration" : "/work"}
+        href="/work"
         className="text-link"
       >
-        {isResearch ? "All research" : "All work"}
+        All work
       </Link>
 
       <header className={styles.header}>
