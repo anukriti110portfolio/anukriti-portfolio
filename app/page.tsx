@@ -10,7 +10,6 @@ import {
   getNotes,
   getPlaygroundItems,
   getProjects,
-  getResearchItems,
 } from "@/lib/content";
 import styles from "./page.module.css";
 
@@ -20,7 +19,6 @@ const BLOG_TOPICS = ["3D printing", "Product teardown", "AI agents"];
 
 export default function Home() {
   const projects = getProjects();
-  const researchItems = getResearchItems();
   const latestNote = getNotes()[0];
   const playgroundTeasers = getPlaygroundItems()
     .slice(0, 2)
@@ -57,40 +55,11 @@ export default function Home() {
       </Reveal>
 
       <Reveal>
-        <section aria-labelledby="research-exploration" className={styles.section}>
-          <SectionHeader
-            id="research-exploration"
-            kicker="02 · Research"
-            title="Research Exploration"
-          />
-          <div className={styles.sectionBody}>
-            <ProjectGrid>
-              {researchItems.map((item, index) => (
-                <ProjectCard
-                  key={item.slug}
-                  project={item}
-                  index={index}
-                  basePath="/work"
-                />
-              ))}
-            </ProjectGrid>
-            <p className={styles.sectionNote}>
-              Exploratory studies that look for the real problem behind a
-              simple brief.
-            </p>
-            <a href="/research-exploration" className="text-link">
-              All research
-            </a>
-          </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
         <div className={styles.spread}>
         <section aria-labelledby="playground-preview">
           <SectionHeader
             id="playground-preview"
-            kicker="03 · Experiments"
+            kicker="02 · Experiments"
             title="Playground"
           />
           <p>
@@ -118,7 +87,7 @@ export default function Home() {
         <section aria-labelledby="field-notes-preview">
           <SectionHeader
             id="field-notes-preview"
-            kicker="04 · Writing"
+            kicker="03 · Writing"
             title="Blog"
           />
           <p>
